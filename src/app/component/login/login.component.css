@@ -1,0 +1,64 @@
+/* Background */
+.login-bg {
+  background: linear-gradient(135deg, #4f46e5, #06b6d4, #22c55e);
+  background-size: 300% 300%;
+  animation: bgAnimation 8s ease infinite;
+}
+
+/* Background animation */
+@keyframes bgAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Card */
+.login-card {
+  display: flex;
+  width: 850px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(73, 171, 203, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+/* Image side */
+.login-image {
+  flex: 1;
+  background: rgba(73, 171, 203, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-image img {
+  width: 100%;
+  padding: 20px;
+}
+
+/* Form side */
+.login-form {
+  flex: 1;
+  padding: 40px;
+}
+
+/* Button */
+.btn-login {
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  border: none;
+  color: white;
+  padding: 10px;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.btn-login:hover {
+  transform: scale(1.03);
+}
+
+/* Inputs */
+.input-group-text {
+  background: #f3f4f6;
+  border: none;
+}

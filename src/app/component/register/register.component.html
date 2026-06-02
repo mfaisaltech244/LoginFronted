@@ -1,0 +1,108 @@
+<!-- Main page wrapper with a dark neutral background to make the colorful form pop -->
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-dark py-5">
+    
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 col-lg-6 mx-auto">
+                
+                <!-- Vibrant, Colorful Card Container -->
+                <div class="card border-0 shadow-lg rounded-4 p-4 p-sm-5 text-white" 
+                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="card-body">
+                        
+                        <!-- Header Section -->
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold text-white mb-1">Join Us Today</h2>
+                            <p class="text-white-50 small">Create your account in just a few steps</p>
+                        </div>
+
+                        <!-- Global Alerts -->
+                        <div *ngIf="messageError1" class="alert alert-danger text-center py-2 small rounded-3" role="alert">
+                            {{ messageError1 }} 
+                        </div>
+                        <div *ngIf="message" class="alert alert-success text-center py-2 small rounded-3" role="alert">
+                            {{ message }}
+                        </div>
+
+                        <!-- Registration Form -->
+                        <form [formGroup]="RegisterForm" (ngSubmit)="onSubmit()">
+                            
+                            <!-- Row 1: First Name & Last Name Side by Side -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="firstname" class="form-label small fw-bold text-white">First Name</label>
+                                    <input type="text" class="form-control border-0 text-white placeholder-white-50 py-2" 
+                                           id="firstname" formControlName="firstname" placeholder="John"
+                                           style="background-color: rgba(255, 255, 255, 0.15);">
+                                    <span *ngIf="messageError" class="text-warning small d-block mt-1 fw-semibold" role="alert">
+                                        Required, 3-10 characters.
+                                    </span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastname" class="form-label small fw-bold text-white">Last Name</label>
+                                    <input type="text" class="form-control border-0 text-white placeholder-white-50 py-2" 
+                                           id="lastname" formControlName="lastname" placeholder="Doe"
+                                           style="background-color: rgba(255, 255, 255, 0.15);">
+                                    <span *ngIf="messageError" class="text-warning small d-block mt-1 fw-semibold" role="alert">
+                                        Required, 3-10 characters.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Username Field -->
+                            <div class="mb-3">
+                                <label for="username" class="form-label small fw-bold text-white">Username</label>
+                                <input type="text" class="form-control border-0 text-white placeholder-white-50 py-2" 
+                                       id="username" formControlName="username" placeholder="johndoe123"
+                                       style="background-color: rgba(255, 255, 255, 0.15);">
+                                <span *ngIf="messageError" class="text-warning small d-block mt-1 fw-semibold" role="alert">
+                                    Required, 4-20 characters.
+                                </span>
+                            </div>
+
+                            <!-- Age Field -->
+                            <div class="mb-3">
+                                <label for="age" class="form-label small fw-bold text-white">Age</label>
+                                <input type="number" class="form-control border-0 text-white placeholder-white-50 py-2" 
+                                       id="age" min="18" max="100" formControlName="age" placeholder="25"
+                                       style="background-color: rgba(255, 255, 255, 0.15);">
+                                <span *ngIf="messageError" class="text-warning small d-block mt-1 fw-semibold" role="alert">
+                                    Required, must be 18 to 100.
+                                </span>
+                            </div>
+
+                            <!-- Email Field -->
+                            <div class="mb-3">
+                                <label for="email" class="form-label small fw-bold text-white">Email Address</label>
+                                <input type="email" class="form-control border-0 text-white placeholder-white-50 py-2" 
+                                       id="email" formControlName="email" placeholder="name@example.com"
+                                       style="background-color: rgba(255, 255, 255, 0.15);">
+                                <span *ngIf="messageError" class="text-warning small d-block mt-1 fw-semibold" role="alert">
+                                    Required, enter a valid email.
+                                </span>
+                            </div>
+
+                            <!-- Password Field -->
+                            <div class="mb-4">
+                                <label for="password" class="form-label small fw-bold text-white">Password</label>
+                                <input type="password" class="form-control border-0 text-white placeholder-white-50 py-2" 
+                                       id="password" formControlName="password" placeholder="••••••••"
+                                       style="background-color: rgba(255, 255, 255, 0.15);">
+                                <span *ngIf="messageError" class="text-warning small d-block mt-1 fw-semibold" role="alert">
+                                    Required, 6-20 characters.
+                                </span>
+                            </div>
+
+                            <!-- High Contrast White Submit Button -->
+                            <button type="submit" class="btn btn-white w-100 py-2 fw-bold shadow rounded-3 border-0" 
+                                    style="background-color: #ffffff; color: #764ba2;">
+                                Create Account
+                            </button>
+                        </form>
+                        
+                    </div>  
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
